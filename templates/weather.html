@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌤 {{ title }} Weather</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="background"></div>
+    <header>
+        <h1>🌤 Weather in {{ title }}</h1>
+    </header>
+    <main>
+        <div class="form-card">
+            <form action="/weather" method="get">
+                <input type="text" name="city" placeholder="Enter a city 🌍" required />
+                <button type="submit">Get weather</button>
+            </form>
+
+        </div>
+        <div class="weather-card">
+            <p>Condition: {{ status }} 🌈</p>
+            <p>Temperature: {{ temp }} &deg;C 🌡</p>
+            <p>Feels like: {{ feels_like }} &deg;C 🤗</p>
+        </div>   
+         {% if prediction %}
+        <div class="result-card">
+            <h2>🌡 Predicted Temperature for Tomorrow in {{ city }}: {{ prediction }} °C</h2>
+        </div>
+        {% endif %}
+
+        <a href="{{ url_for('index') }}">🔙 Go Back</a>
+    </main>
+    <footer>
+        &copy; 2025 Classic Weather App
+    </footer>
+</body>
+</html>
