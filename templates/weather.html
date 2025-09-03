@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>🌤 {{ title }} Weather</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
     <div class="background"></div>
@@ -19,17 +19,19 @@
             </form>
 
         </div>
-        <div class="weather-card">
+        <div class="result-card">
             <p>Condition: {{ status }} 🌈</p>
             <p>Temperature: {{ temp }} &deg;C 🌡</p>
             <p>Feels like: {{ feels_like }} &deg;C 🤗</p>
-        </div>   
-         {% if prediction %}
+        <p>
+            {% if prediction %}
         <div class="result-card">
             <h2>🌡 Predicted Temperature for Tomorrow in {{ city }}: {{ prediction }} °C</h2>
         </div>
         {% endif %}
-
+    </p>
+        </div>   
+         
         <a href="{{ url_for('index') }}">🔙 Go Back</a>
     </main>
     <footer>
