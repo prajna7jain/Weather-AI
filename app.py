@@ -3,7 +3,7 @@ from weather import get_current_weather
 import datetime 
 import joblib
 import numpy as np
-
+import os
 
 app = Flask(__name__)
 model = joblib.load("weather_model.pkl")
@@ -48,5 +48,6 @@ def get_weather():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    port = int(os.environ.get("PORT", 5000))  # Railway gives you a port
+    app.run(host="0.0.0.0", port=port)
 
